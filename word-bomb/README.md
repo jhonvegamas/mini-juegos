@@ -9,6 +9,7 @@ Clon casero e independiente de [Word Bomb](https://wordbomb.io/): el mismo conce
 - **Sin dependencias**: solo HTML, CSS y JavaScript "de toda la vida" (sin frameworks, sin fuentes externas, sin imágenes, **sin sonido**).
 - **Móvil y ordenador**: diseño adaptable, botones táctiles, teclado virtual y físico.
 - **Pasar el celular**: el modo **Amigos** está pensado para jugar entre 2 y 6 personas con un solo móvil, pasándolo de mano en mano.
+- **Diseño**: sistema inspirado en Duolingo (lienzo blanco, verde `#58CC02` para la acción principal, azul `#1CB0F6` para acciones secundarias, títulos en serif, botones con sombra dura y sin degradados ni sombras difusas).
 
 ## ▶️ Cómo jugar
 

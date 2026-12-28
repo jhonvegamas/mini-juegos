@@ -17,6 +17,7 @@
     <section id="pantalla-menu" class="pantalla menu">
       <header class="menu-cabecera">
         <div class="logo" aria-hidden="true">💣</div>
+        <span class="eyebrow">Mini-juego de palabras</span>
         <h1 class="titulo">Bomba de Palabras</h1>
         <p class="subtitulo">Palabras contrarreloj: ¡que no te pille la explosión!</p>
       </header>
@@ -91,7 +92,7 @@
         <p class="panel-pista centro">Un solo dispositivo: os pasáis el móvil. La bomba arranca cuando el siguiente pulsa «¡Listo!».</p>
       </div>
 
-      <button type="button" id="btn-jugar" class="btn btn--primario">▶ &nbsp;¡Jugar!</button>
+      <button type="button" id="btn-jugar" class="btn btn--primario">¡Jugar!</button>
 
       <details class="reglas">
         <summary>Cómo se juega</summary>
@@ -119,7 +120,7 @@
       <div id="jugadores" class="jugadores" aria-live="off"></div>
 
       <div class="escenario">
-        <div id="bomba" class="bomba" aria-hidden="true">💣</div>
+        <div class="bomba-caja" aria-hidden="true"><div id="bomba" class="bomba">💣</div></div>
         <div class="tiempo">
           <div id="barra-tiempo" class="barra-tiempo verde">
             <div id="barra-relleno" class="barra-relleno"></div>
@@ -153,7 +154,7 @@
         <p id="fin-subtitulo" class="fin-subtitulo"></p>
         <div id="fin-stats" class="fin-stats"></div>
         <div class="fin-botones">
-          <button type="button" id="btn-otra" class="btn btn--primario">🔁 &nbsp;Jugar otra vez</button>
+          <button type="button" id="btn-otra" class="btn btn--primario">Jugar otra vez</button>
           <button type="button" id="btn-menu" class="btn btn--secundario">Volver al menú</button>
         </div>
       </div>
@@ -168,7 +169,7 @@
       <div class="relevo-etiqueta">Pasa el celular a</div>
       <div id="relevo-nombre" class="relevo-nombre">Jugador 1</div>
       <p id="relevo-pista" class="relevo-pista">La bomba empieza a correr cuando pulses el botón.</p>
-      <button type="button" id="btn-listo" class="btn btn--primario btn--listo">¡Listo! 💣</button>
+      <button type="button" id="btn-listo" class="btn btn--primario btn--listo">¡Listo!</button>
       <button type="button" id="btn-relevo-salir" class="relevo-salir">Salir de la partida</button>
     </div>
   </div>
