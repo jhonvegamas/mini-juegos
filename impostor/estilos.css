@@ -160,6 +160,9 @@ button {
 .btn:focus-visible,
 .btn-icono:focus-visible,
 .voto-btn:focus-visible,
+.btn-agregar:focus-visible,
+.paso-btn:focus-visible,
+.quitar-nombre:focus-visible,
 .relevo-salir:focus-visible,
 .reglas summary:focus-visible {
   outline: 2px solid var(--cian-700);
@@ -290,24 +293,185 @@ button {
   text-align: center;
 }
 
-/* Nombres de jugadores */
+/* Jugadores: lista dinámica sin límite */
+.panel-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.contador-jugadores {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 26px;
+  padding: 0 10px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.45);
+  color: var(--cian-700);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+}
+
 .nombres {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 10px;
-  margin-top: 4px;
 }
 
 .campo-nombre {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 2px 12px;
+  gap: 6px;
+  padding: 2px 6px 2px 12px;
   border: 1px solid rgba(255, 255, 255, 0.55);
   border-radius: 18px;
   background: rgba(255, 255, 255, 0.34);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
   transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.quitar-nombre {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.45);
+  color: var(--cuerpo);
+  font-family: var(--fuente);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.quitar-nombre:hover {
+  background: rgba(254, 226, 226, 0.95);
+  color: var(--rojo-700);
+  transform: scale(1.08);
+}
+
+.quitar-nombre:active {
+  transform: scale(0.92);
+}
+
+.btn-agregar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 46px;
+  margin-top: 10px;
+  padding: 10px 14px;
+  border: 1px dashed rgba(255, 255, 255, 0.8);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.22);
+  color: var(--cian-700);
+  font-family: var(--fuente);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-agregar:hover {
+  background: rgba(255, 255, 255, 0.42);
+  border-color: rgba(255, 255, 255, 0.95);
+  transform: translateY(-2px);
+}
+
+.btn-agregar:active {
+  transform: scale(0.98);
+}
+
+/* Selector de impostores (contador con − / +) */
+.impostores-caja {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--borde-cristal-suave);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.impostores-texto {
+  min-width: 0;
+}
+
+.mini-pista {
+  margin: 2px 0 0;
+  color: var(--tenue);
+  font-size: 12.5px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.paso {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+
+.paso-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.42);
+  box-shadow: 0 6px 14px -8px rgba(15, 23, 42, 0.25);
+  color: var(--tinta-2);
+  font-family: var(--fuente);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.2s ease, background-color 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+}
+
+.paso-btn:not(:disabled):hover {
+  background: rgba(255, 255, 255, 0.65);
+  transform: scale(1.08);
+}
+
+.paso-btn:not(:disabled):active {
+  transform: scale(0.94);
+}
+
+.paso-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+  box-shadow: none;
+}
+
+.paso-num {
+  min-width: 30px;
+  text-align: center;
+  color: var(--tinta);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
 }
 
 .campo-nombre span {
@@ -875,6 +1039,21 @@ button {
   text-align: center;
 }
 
+.resumen-partida {
+  display: table;
+  margin: 0 auto 12px;
+  padding: 5px 14px;
+  border: 1px solid var(--borde-cristal);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.36);
+  color: var(--cuerpo);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+  text-align: center;
+}
+
 .texto-guia {
   margin: 0 auto 14px;
   max-width: 34ch;
@@ -1163,6 +1342,78 @@ button {
   }
 }
 
+.revelacion-impostores {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.etiqueta-impostores {
+  color: var(--tenue);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.pill-impostor {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border: 1px solid rgba(254, 205, 211, 0.9);
+  border-radius: 999px;
+  background: rgba(255, 228, 230, 0.78);
+  color: var(--rojo-800);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.pill-impostor::before {
+  content: "🕵️";
+  font-size: 12px;
+  line-height: 1;
+}
+
+.fin-historial {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 0 16px;
+}
+
+.pill-historial {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid var(--borde-cristal);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.34);
+  color: var(--tinta-2);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.pill-historial--impostor {
+  border-color: rgba(254, 205, 211, 0.9);
+  background: rgba(255, 228, 230, 0.72);
+  color: var(--rojo-800);
+}
+
+.pill-historial--impostor::before {
+  content: "🕵️";
+  font-size: 12px;
+  line-height: 1;
+}
+
 .fin-botones .btn {
   display: flex;
   margin-top: 0;
@@ -1170,6 +1421,11 @@ button {
 
 .fin-botones .btn + .btn {
   margin-top: 10px;
+}
+
+.fin .relevo-salir {
+  display: block;
+  margin: 8px auto 0;
 }
 
 /* ============================================================
@@ -1235,6 +1491,56 @@ button {
   .panel {
     padding: 12px;
     border-radius: 20px;
+  }
+
+  .panel-cabecera {
+    margin-bottom: 6px;
+  }
+
+  .campo-nombre {
+    gap: 4px;
+    padding: 1px 4px 1px 9px;
+    border-radius: 14px;
+  }
+
+  .quitar-nombre {
+    width: 24px;
+    height: 24px;
+    font-size: 14px;
+  }
+
+  .btn-agregar {
+    min-height: 38px;
+    margin-top: 6px;
+    padding: 6px 12px;
+    border-radius: 14px;
+    font-size: 13px;
+  }
+
+  .impostores-caja {
+    gap: 8px;
+    margin-top: 8px;
+    padding: 8px 10px;
+    border-radius: 16px;
+  }
+
+  .mini-pista {
+    font-size: 11.5px;
+  }
+
+  .paso {
+    gap: 6px;
+  }
+
+  .paso-btn {
+    width: 34px;
+    height: 34px;
+    font-size: 18px;
+  }
+
+  .paso-num {
+    min-width: 24px;
+    font-size: 18px;
   }
 
   .opcion {
@@ -1413,6 +1719,12 @@ button {
     font-size: 22px;
   }
 
+  .resumen-partida {
+    margin-bottom: 6px;
+    padding: 3px 10px;
+    font-size: 11px;
+  }
+
   .texto-guia {
     margin-bottom: 8px;
     font-size: 13px;
@@ -1504,6 +1816,31 @@ button {
     font-size: 26px;
   }
 
+  .revelacion-impostores {
+    gap: 5px;
+    margin-top: 8px;
+  }
+
+  .pill-impostor {
+    padding: 4px 9px;
+    font-size: 11.5px;
+  }
+
+  .fin-historial {
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .pill-historial {
+    padding: 4px 9px;
+    font-size: 11.5px;
+  }
+
+  .fin .relevo-salir {
+    margin-top: 4px;
+    padding: 6px 10px;
+  }
+
   .fin-botones .btn--primario {
     min-height: 46px;
   }
@@ -1527,6 +1864,25 @@ button {
 }
 
 @media (max-width: 350px) {
+  .nombres {
+    gap: 6px;
+  }
+
+  .campo-nombre {
+    gap: 4px;
+    padding-left: 8px;
+  }
+
+  .quitar-nombre {
+    width: 24px;
+    height: 24px;
+    font-size: 14px;
+  }
+
+  .impostores-caja {
+    padding: 8px 9px;
+  }
+
   .opcion-etiqueta {
     font-size: 13px;
   }

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#a5f3fc">
-  <meta name="description" content="El Impostor: juego de deducción para 3 a 8 jugadores con un solo celular. Todos ven la palabra secreta menos uno; pasad el móvil, dad pistas y descubrid al impostor.">
+  <meta name="description" content="El Impostor: juego de deducción para 3 o más jugadores (sin límite) con uno o varios impostores y un solo celular. Todos ven la palabra secreta menos los impostores; pasad el móvil, dad pistas y descubridlos.">
   <title>El Impostor 🕵️ · mini-juego de deducción</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%94%8D%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,31 +26,29 @@
     <section id="pantalla-menu" class="pantalla menu">
       <header class="menu-cabecera">
         <h1 class="titulo"><span class="emoji" aria-hidden="true">🕵️</span> El <span class="resalte">Impostor</span></h1>
-        <p class="subtitulo">Todos conocen la palabra secreta… menos uno. Pasad el celular, dad pistas y descubrid quién miente.</p>
+        <p class="subtitulo">Todos conocen la palabra secreta… menos los impostores. Pasad el celular, dad pistas y descubridlos.</p>
       </header>
 
       <div class="panel">
-        <div class="opcion">
+        <div class="panel-cabecera">
           <span class="opcion-etiqueta">Jugadores</span>
-          <div id="grupo-jugadores" class="segmentado" role="group" aria-label="Número de jugadores">
-            <button type="button" class="seg-btn" data-valor="3">3</button>
-            <button type="button" class="seg-btn activo" data-valor="4">4</button>
-            <button type="button" class="seg-btn" data-valor="5">5</button>
-            <button type="button" class="seg-btn" data-valor="6">6</button>
-            <button type="button" class="seg-btn" data-valor="7">7</button>
-            <button type="button" class="seg-btn" data-valor="8">8</button>
+          <span id="contador-jugadores" class="contador-jugadores" aria-live="polite">4</span>
+        </div>
+        <div id="nombres" class="nombres"></div>
+        <button type="button" id="btn-agregar" class="btn-agregar">＋ Añadir jugador</button>
+
+        <div class="impostores-caja">
+          <div class="impostores-texto">
+            <span class="opcion-etiqueta">Impostores</span>
+            <p id="pista-impostores" class="mini-pista">1 impostor · máx. 1</p>
+          </div>
+          <div class="paso" role="group" aria-label="Número de impostores">
+            <button type="button" id="btn-menos" class="paso-btn" aria-label="Un impostor menos" title="Un impostor menos" disabled>−</button>
+            <span id="num-impostores" class="paso-num" aria-live="polite">1</span>
+            <button type="button" id="btn-mas" class="paso-btn" aria-label="Un impostor más" title="Un impostor más" disabled>＋</button>
           </div>
         </div>
-        <div id="nombres" class="nombres">
-          <label class="campo-nombre" id="campo-nombre-1"><span>J1</span><input id="nombre-1" type="text" maxlength="12" placeholder="Jugador 1" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false"></label>
-          <label class="campo-nombre" id="campo-nombre-2"><span>J2</span><input id="nombre-2" type="text" maxlength="12" placeholder="Jugador 2" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false"></label>
-          <label class="campo-nombre" id="campo-nombre-3"><span>J3</span><input id="nombre-3" type="text" maxlength="12" placeholder="Jugador 3" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false"></label>
-          <label class="campo-nombre" id="campo-nombre-4"><span>J4</span><input id="nombre-4" type="text" maxlength="12" placeholder="Jugador 4" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false"></label>
-          <label class="campo-nombre oculto" id="campo-nombre-5"><span>J5</span><input id="nombre-5" type="text" maxlength="12" placeholder="Jugador 5" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false"></label>
-          <label class="campo-nombre oculto" id="campo-nombre-6"><span>J6</span><input id="nombre-6" type="text" maxlength="12" placeholder="Jugador 6" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false"></label>
-          <label class="campo-nombre oculto" id="campo-nombre-7"><span>J7</span><input id="nombre-7" type="text" maxlength="12" placeholder="Jugador 7" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false"></label>
-          <label class="campo-nombre oculto" id="campo-nombre-8"><span>J8</span><input id="nombre-8" type="text" maxlength="12" placeholder="Jugador 8" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false"></label>
-        </div>
+
         <p class="panel-pista centro">Un solo celular, sin bots: os lo vais pasando para ver vuestra carta en secreto.</p>
       </div>
 
@@ -59,15 +57,16 @@
       <details class="reglas">
         <summary>Cómo se juega</summary>
         <ul>
-          <li>Pasa el celular a cada jugador para que vea su carta en secreto: los <b>tripulantes</b> ven la palabra y el <b>impostor</b> solo sabe que lo es (y la categoría).</li>
+          <li>Jugad <b>tantos como queráis</b> (mínimo 3) y elegid cuántos <b>impostores</b> hay: como máximo, uno menos que los tripulantes (con 4 jugadores, 1; con 5, hasta 2; con 9, hasta 4…).</li>
+          <li>Pasa el celular a cada jugador para que vea su carta en secreto: los <b>tripulantes</b> ven la palabra y la categoría; cada <b>impostor</b> solo sabe que lo es (y cuántos impostores hay en total), pero no la palabra.</li>
           <li>Por turnos, cada uno dice en voz alta una <b>pista</b> relacionada con la palabra. No vale decir la palabra ni repetir la pista de otro.</li>
-          <li>Debatid un poco: ¿quién ha dado una pista demasiado rara, demasiado vaga o que no encaja?</li>
-          <li>Votad y expulsad a un sospechoso. Si es el impostor, <b>ganan los tripulantes</b>; si no, <b>gana el impostor</b>.</li>
-          <li>El impostor puede intentar adivinar la palabra con las pistas… sin que se note.</li>
+          <li>Debatid y <b>expulsad a un sospechoso</b>. Si era impostor, sigue la partida con los que quedan; si era tripulante, los impostores se acercan a la victoria.</li>
+          <li><b>Ganan los tripulantes</b> si expulsan a todos los impostores. <b>Ganan los impostores</b> si llegan a ser tantos como los tripulantes.</li>
+          <li>Los impostores pueden intentar adivinar la palabra con las pistas… sin que se note. No saben quiénes son los demás impostores.</li>
         </ul>
       </details>
 
-      <p class="nota">Juego de fiesta para 3–8 jugadores · sin conexión · sin sonido · funciona en móvil y ordenador</p>
+      <p class="nota">Juego de fiesta para 3 o más jugadores · varios impostores · sin conexión · sin sonido</p>
     </section>
 
     <!-- ================= RELEVO: pasa el celular ================= -->
@@ -113,6 +112,7 @@
 
       <div class="bloque">
         <h2 class="subtitulo-grande"><span aria-hidden="true">💡</span> ¡A dar pistas!</h2>
+        <p id="resumen-partida" class="resumen-partida">4 jugadores · 1 impostor</p>
         <p class="texto-guia">Por turnos, cada jugador dice una pista sobre la palabra secreta. <b>No vale decir la palabra</b> ni repetir la pista de otro.</p>
         <ol id="orden-pistas" class="orden-pistas"></ol>
         <p class="texto-guia texto-guia--chico">Cuando hayáis dado una vuelta de pistas y charlado un poco, id a la votación.</p>
@@ -130,7 +130,7 @@
       </header>
 
       <div class="bloque">
-        <h2 class="subtitulo-grande"><span aria-hidden="true">🕵️</span> ¿Quién es el impostor?</h2>
+        <h2 class="subtitulo-grande"><span aria-hidden="true">🕵️</span> ¿A quién expulsáis?</h2>
         <p class="texto-guia">Debatid y tocad al jugador más sospechoso.</p>
         <div id="opciones-voto" class="opciones-voto" role="group" aria-label="Jugadores"></div>
       </div>
@@ -145,16 +145,21 @@
         <h2 id="fin-titulo" class="fin-titulo">¡Atrapasteis al impostor!</h2>
         <p id="fin-subtitulo" class="fin-subtitulo"></p>
 
-        <div class="revelacion">
+        <div id="fin-historial" class="fin-historial oculto"></div>
+
+        <div id="fin-revelacion" class="revelacion">
           <span id="fin-categoria" class="carta-categoria">Comida</span>
           <span class="revelacion-etiqueta">La palabra secreta era</span>
           <div id="fin-palabra" class="revelacion-palabra">Paella</div>
+          <div id="fin-impostores" class="revelacion-impostores"></div>
         </div>
 
         <div class="fin-botones">
+          <button type="button" id="btn-continuar" class="btn btn--primario oculto">Siguiente ronda</button>
           <button type="button" id="btn-otra" class="btn btn--primario">Jugar otra vez</button>
           <button type="button" id="btn-cambiar" class="btn btn--secundario">Cambiar jugadores</button>
         </div>
+        <button type="button" id="btn-terminar" class="relevo-salir oculto">Terminar partida</button>
       </div>
     </section>
 

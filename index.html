@@ -248,13 +248,25 @@
       0%, 100% { transform: translateY(0); }
       50% { transform: translateY(-10px); }
     }
+    .tarjeta--externa .boton {
+      background: rgba(255, 255, 255, 0.94);
+    }
     @media (min-width: 700px) {
       .pagina { padding-top: 56px; }
       h1 { font-size: 52px; }
-      .entradilla { font-size: 17px; max-width: 40ch; }
+      .entradilla { font-size: 17px; max-width: 42ch; }
       .rejilla { grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 38px; }
       .tarjeta { padding: 28px 26px 26px; }
       .tarjeta h2 { font-size: 26px; }
+      .tarjeta--externa { grid-column: 1 / -1; }
+    }
+    @media (min-width: 980px) {
+      .contenido { max-width: 1020px; }
+      .rejilla { grid-template-columns: repeat(3, 1fr); }
+      .tarjeta--externa { grid-column: auto; }
+      .tarjeta h2 { font-size: 22px; }
+      .tarjeta-icono { width: 64px; height: 64px; font-size: 32px; }
+      .tarjeta-cabecera { gap: 12px; }
     }
     @media (max-width: 350px) {
       h1 { font-size: 32px; }
@@ -312,13 +324,29 @@
               <p class="tarjeta-sub">Deducción en grupo</p>
             </div>
           </div>
-          <p class="tarjeta-desc">Todos conocen la palabra secreta menos uno. Pasad el celular, dad pistas, debatid y descubrid al impostor.</p>
+          <p class="tarjeta-desc">Todos conocen la palabra secreta menos los impostores. Pasad el celular, dad pistas, debatid y descubridlos antes de que sean mayoría.</p>
           <ul class="etiquetas">
-            <li>3–8 jugadores</li>
-            <li>Pasar el celular</li>
+            <li>Jugadores ilimitados</li>
+            <li>Varios impostores</li>
             <li>Sin bots</li>
           </ul>
           <span class="boton">Jugar</span>
+        </a>
+
+        <a class="tarjeta tarjeta--externa" href="https://jhonvegamas.github.io/quest-app/" target="_blank" rel="noopener noreferrer">
+          <div class="tarjeta-cabecera">
+            <div class="tarjeta-icono" aria-hidden="true">🍺</div>
+            <div>
+              <h2>¿Quién quiere ser el Borracho?</h2>
+              <p class="tarjeta-sub">El juego de quest-app</p>
+            </div>
+          </div>
+          <p class="tarjeta-desc">Responde preguntas tipo millonario, evita los shots y usa tus comodines. Es el juego original de quest-app: se abre en su propia web, como enlace externo.</p>
+          <ul class="etiquetas">
+            <li>Preguntas y comodines</li>
+            <li>Enlace externo ↗</li>
+          </ul>
+          <span class="boton">Jugar ↗</span>
         </a>
       </section>
 
