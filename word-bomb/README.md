@@ -2,6 +2,9 @@
 
 Clon casero e independiente de [Word Bomb](https://wordbomb.io/): el mismo concepto de juego de palabras contrarreloj con bomba, pero con **código, diseño y diccionario propios**, sin descargar nada de wordbomb.io.
 
+> 🌐 **Jugar online (GitHub Pages):** https://jhonvegamas.github.io/mini-juegos/word-bomb/  
+> En el móvil, elige **Amigos** para jugar entre varios pasando el celular.
+
 - **Sin conexión**: funciona abriendo `index.html` con doble clic (`file://`), sin servidor ni instalación. En GitHub Pages funciona igual.
 - **Sin dependencias**: solo HTML, CSS y JavaScript "de toda la vida" (sin frameworks, sin fuentes externas, sin imágenes, **sin sonido**).
 - **Móvil y ordenador**: diseño adaptable, botones táctiles, teclado virtual y físico.

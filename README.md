@@ -2,6 +2,12 @@
 
 Colección de juegos caseros que funcionan en cualquier móvil u ordenador, **sin instalar nada, sin sonido y sin conexión**. Cada juego vive en su propia carpeta y se abre con doble clic en su `index.html`; también funciona tal cual en **GitHub Pages**.
 
+> 🌐 **Ya publicado en GitHub Pages:**
+> - Portada: https://jhonvegamas.github.io/mini-juegos/
+> - Juego directo: https://jhonvegamas.github.io/mini-juegos/word-bomb/
+>
+> En el móvil, abre el enlace del juego, elige **Amigos** y pasa el celular.
+
 ## Juegos incluidos
 
 | Juego | Carpeta | Descripción |
