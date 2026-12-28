@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#a5f3fc">
+  <meta name="description" content="El Impostor: juego de deducción para 3 a 8 jugadores con un solo celular. Todos ven la palabra secreta menos uno; pasad el móvil, dad pistas y descubrid al impostor.">
+  <title>El Impostor 🕵️ · mini-juego de deducción</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%94%8D%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <div class="fondo-deco" aria-hidden="true">
+    <span class="blob blob-1"></span>
+    <span class="blob blob-2"></span>
+    <span class="blob blob-3"></span>
+  </div>
+
+  <div id="app" class="app">
+
+    <!-- ================= MENÚ ================= -->
+    <section id="pantalla-menu" class="pantalla menu">
+      <header class="menu-cabecera">
+        <h1 class="titulo"><span class="emoji" aria-hidden="true">🕵️</span> El <span class="resalte">Impostor</span></h1>
+        <p class="subtitulo">Todos conocen la palabra secreta… menos uno. Pasad el celular, dad pistas y descubrid quién miente.</p>
+      </header>
+
+      <div class="panel">
+        <div class="opcion">
+          <span class="opcion-etiqueta">Jugadores</span>
+          <div id="grupo-jugadores" class="segmentado" role="group" aria-label="Número de jugadores">
+            <button type="button" class="seg-btn" data-valor="3">3</button>
+            <button type="button" class="seg-btn activo" data-valor="4">4</button>
+            <button type="button" class="seg-btn" data-valor="5">5</button>
+            <button type="button" class="seg-btn" data-valor="6">6</button>
+            <button type="button" class="seg-btn" data-valor="7">7</button>
+            <button type="button" class="seg-btn" data-valor="8">8</button>
+          </div>
+        </div>
+        <div id="nombres" class="nombres">
+          <label class="campo-nombre" id="campo-nombre-1"><span>J1</span><input id="nombre-1" type="text" maxlength="12" placeholder="Jugador 1" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false"></label>
+          <label class="campo-nombre" id="campo-nombre-2"><span>J2</span><input id="nombre-2" type="text" maxlength="12" placeholder="Jugador 2" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false"></label>
+          <label class="campo-nombre" id="campo-nombre-3"><span>J3</span><input id="nombre-3" type="text" maxlength="12" placeholder="Jugador 3" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false"></label>
+          <label class="campo-nombre" id="campo-nombre-4"><span>J4</span><input id="nombre-4" type="text" maxlength="12" placeholder="Jugador 4" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false"></label>
+          <label class="campo-nombre oculto" id="campo-nombre-5"><span>J5</span><input id="nombre-5" type="text" maxlength="12" placeholder="Jugador 5" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false"></label>
+          <label class="campo-nombre oculto" id="campo-nombre-6"><span>J6</span><input id="nombre-6" type="text" maxlength="12" placeholder="Jugador 6" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false"></label>
+          <label class="campo-nombre oculto" id="campo-nombre-7"><span>J7</span><input id="nombre-7" type="text" maxlength="12" placeholder="Jugador 7" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false"></label>
+          <label class="campo-nombre oculto" id="campo-nombre-8"><span>J8</span><input id="nombre-8" type="text" maxlength="12" placeholder="Jugador 8" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false"></label>
+        </div>
+        <p class="panel-pista centro">Un solo celular, sin bots: os lo vais pasando para ver vuestra carta en secreto.</p>
+      </div>
+
+      <button type="button" id="btn-jugar" class="btn btn--primario">¡Jugar!</button>
+
+      <details class="reglas">
+        <summary>Cómo se juega</summary>
+        <ul>
+          <li>Pasa el celular a cada jugador para que vea su carta en secreto: los <b>tripulantes</b> ven la palabra y el <b>impostor</b> solo sabe que lo es (y la categoría).</li>
+          <li>Por turnos, cada uno dice en voz alta una <b>pista</b> relacionada con la palabra. No vale decir la palabra ni repetir la pista de otro.</li>
+          <li>Debatid un poco: ¿quién ha dado una pista demasiado rara, demasiado vaga o que no encaja?</li>
+          <li>Votad y expulsad a un sospechoso. Si es el impostor, <b>ganan los tripulantes</b>; si no, <b>gana el impostor</b>.</li>
+          <li>El impostor puede intentar adivinar la palabra con las pistas… sin que se note.</li>
+        </ul>
+      </details>
+
+      <p class="nota">Juego de fiesta para 3–8 jugadores · sin conexión · sin sonido · funciona en móvil y ordenador</p>
+    </section>
+
+    <!-- ================= RELEVO: pasa el celular ================= -->
+    <section id="pantalla-relevo" class="pantalla relevo oculto" role="dialog" aria-modal="true" aria-labelledby="relevo-nombre" aria-describedby="relevo-pista">
+      <div class="relevo-tarjeta">
+        <div class="relevo-icono" aria-hidden="true">📲</div>
+        <div class="relevo-etiqueta">Pasa el celular a</div>
+        <div id="relevo-nombre" class="relevo-nombre">Jugador 1</div>
+        <p id="relevo-pista" class="relevo-pista">Tu carta es secreta: que no la vea nadie más.</p>
+        <button type="button" id="btn-listo" class="btn btn--primario btn--listo">¡Listo!</button>
+        <button type="button" id="btn-salir-relevo" class="relevo-salir">Salir de la partida</button>
+      </div>
+    </section>
+
+    <!-- ================= CARTA SECRETA ================= -->
+    <section id="pantalla-carta" class="pantalla carta-pantalla oculto">
+      <header class="barra-superior">
+        <span class="hueco-barra" aria-hidden="true"></span>
+        <span id="carta-paso" class="etiqueta-modo">Jugador 1 de 4</span>
+        <span class="hueco-barra" aria-hidden="true"></span>
+      </header>
+
+      <div id="carta" class="carta">
+        <div id="carta-icono" class="carta-icono" aria-hidden="true">🤫</div>
+        <span id="carta-categoria" class="carta-categoria">Comida</span>
+        <span id="carta-para" class="carta-para">Para Ana</span>
+        <div id="carta-etiqueta" class="carta-etiqueta">Tu palabra secreta</div>
+        <div id="carta-palabra" class="carta-palabra">Paella</div>
+        <p id="carta-texto" class="carta-texto">No la digas en voz alta. Piensa una buena pista y disimula.</p>
+      </div>
+
+      <button type="button" id="btn-ocultar" class="btn btn--primario">Ocultar y pasar</button>
+      <p class="nota-carta">Que nadie más vea esta pantalla 👀</p>
+    </section>
+
+    <!-- ================= PISTAS ================= -->
+    <section id="pantalla-pistas" class="pantalla oculto">
+      <header class="barra-superior">
+        <button type="button" id="btn-salir-pistas" class="btn-icono" aria-label="Salir de la partida" title="Salir">←</button>
+        <span class="etiqueta-modo">Pistas</span>
+        <span class="hueco-barra" aria-hidden="true"></span>
+      </header>
+
+      <div class="bloque">
+        <h2 class="subtitulo-grande"><span aria-hidden="true">💡</span> ¡A dar pistas!</h2>
+        <p class="texto-guia">Por turnos, cada jugador dice una pista sobre la palabra secreta. <b>No vale decir la palabra</b> ni repetir la pista de otro.</p>
+        <ol id="orden-pistas" class="orden-pistas"></ol>
+        <p class="texto-guia texto-guia--chico">Cuando hayáis dado una vuelta de pistas y charlado un poco, id a la votación.</p>
+      </div>
+
+      <button type="button" id="btn-votar" class="btn btn--primario">Ir a la votación</button>
+    </section>
+
+    <!-- ================= VOTACIÓN ================= -->
+    <section id="pantalla-votacion" class="pantalla oculto">
+      <header class="barra-superior">
+        <button type="button" id="btn-salir-votacion" class="btn-icono" aria-label="Salir de la partida" title="Salir">←</button>
+        <span class="etiqueta-modo">Votación</span>
+        <span class="hueco-barra" aria-hidden="true"></span>
+      </header>
+
+      <div class="bloque">
+        <h2 class="subtitulo-grande"><span aria-hidden="true">🕵️</span> ¿Quién es el impostor?</h2>
+        <p class="texto-guia">Debatid y tocad al jugador más sospechoso.</p>
+        <div id="opciones-voto" class="opciones-voto" role="group" aria-label="Jugadores"></div>
+      </div>
+
+      <button type="button" id="btn-expulsar" class="btn btn--primario" disabled>Elige a un sospechoso</button>
+    </section>
+
+    <!-- ================= RESULTADO ================= -->
+    <section id="pantalla-resultado" class="pantalla oculto">
+      <div class="fin">
+        <div id="fin-icono" class="fin-icono">🎉</div>
+        <h2 id="fin-titulo" class="fin-titulo">¡Atrapasteis al impostor!</h2>
+        <p id="fin-subtitulo" class="fin-subtitulo"></p>
+
+        <div class="revelacion">
+          <span id="fin-categoria" class="carta-categoria">Comida</span>
+          <span class="revelacion-etiqueta">La palabra secreta era</span>
+          <div id="fin-palabra" class="revelacion-palabra">Paella</div>
+        </div>
+
+        <div class="fin-botones">
+          <button type="button" id="btn-otra" class="btn btn--primario">Jugar otra vez</button>
+          <button type="button" id="btn-cambiar" class="btn btn--secundario">Cambiar jugadores</button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <noscript>
+    <p style="text-align:center;padding:24px;color:#4b4b4b">Este juego necesita JavaScript activado para funcionar.</p>
+  </noscript>
+
+  <script src="palabras.js"></script>
+  <script src="juego.js"></script>
+</body>
+</html>

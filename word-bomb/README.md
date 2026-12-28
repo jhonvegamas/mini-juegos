@@ -3,13 +3,13 @@
 Clon casero e independiente de [Word Bomb](https://wordbomb.io/): el mismo concepto de juego de palabras contrarreloj con bomba, pero con **código, diseño y diccionario propios**, sin descargar nada de wordbomb.io.
 
 > 🌐 **Jugar online (GitHub Pages):** https://jhonvegamas.github.io/mini-juegos/word-bomb/  
-> En el móvil, elige **Amigos** para jugar entre varios pasando el celular.
+> En el móvil, elige **Versus** para jugar entre varios pasando el celular.
 
 - **Sin conexión**: funciona abriendo `index.html` con doble clic (`file://`), sin servidor ni instalación. En GitHub Pages funciona igual.
-- **Sin dependencias**: solo HTML, CSS y JavaScript "de toda la vida" (sin frameworks, sin fuentes externas, sin imágenes, **sin sonido**).
+- **Sin dependencias, sin sonido y sin bots**: solo HTML, CSS y JavaScript "de toda la vida". La única petición externa es la fuente Poppins de Google Fonts (si no hay conexión, se usa la sans del sistema).
 - **Móvil y ordenador**: diseño adaptable, botones táctiles, teclado virtual y físico.
-- **Pasar el celular**: el modo **Amigos** está pensado para jugar entre 2 y 6 personas con un solo móvil, pasándolo de mano en mano.
-- **Diseño**: sistema inspirado en Duolingo (lienzo blanco, verde `#58CC02` para la acción principal, azul `#1CB0F6` para acciones secundarias, títulos en serif, botones con sombra dura y sin degradados ni sombras difusas).
+- **Pasar el celular**: el modo **Versus** está pensado para jugar entre 2 y 6 personas con un solo móvil, pasándolo de mano en mano. No hay CPUs ni bots.
+- **Diseño**: estilo *glass* pastel inspirado en [quest-app](https://jhonvegamas.github.io/quest-app/): fondo degradado cian → cielo → índigo, círculos de color difuminados y flotantes, tarjetas de cristal con desenfoque, tipografía Poppins, textos en tonos slate, acentos cian y botones redondeados con sombra suave.
 
 ## ▶️ Cómo jugar
 
@@ -26,10 +26,9 @@ python -m http.server 8080
 | Modo | Jugadores | Qué hace |
 | --- | --- | --- |
 | 🎯 **Solo** | Tú | Entrenamiento con 3 vidas para superar tu récord (se guarda en el navegador). |
-| 🤖 **Vs. CPU** | Tú + 1–3 CPUs | Partida de eliminación contra la máquina en dificultad Fácil, Normal o Difícil. |
-| 👥 **Amigos** | 2–6 jugadores | **Pasa el celular**: todos juegan por turnos en el mismo dispositivo. |
+| 👥 **Versus** | 2–6 jugadores | **Pasa el celular**: todos juegan por turnos en el mismo dispositivo. Sin bots. |
 
-### 📲 Cómo funciona "pasar el celular" (modo Amigos)
+### 📲 Cómo funciona "pasar el celular" (modo Versus)
 
 1. Elige número de jugadores (2–6) y, si quieres, sus nombres.
 2. Al empezar y **después de cada turno o explosión** aparece una pantalla que dice **«Pasa el celular a [nombre]»** con un botón grande **¡Listo!**.
@@ -37,7 +36,7 @@ python -m http.server 8080
 4. Cuando le toca, el jugador pulsa **¡Listo!** (sin prisa): aparece la pista, arranca la cuenta atrás y se abre el teclado.
 5. Escribe su palabra y pulsa **Enviar** (o Enter). Si acierta, pasa el celular al siguiente; si la bomba explota, pierde una vida y se pasa al siguiente.
 
-Así nadie pierde segundos valiosos mientras el teléfono viaja de mano en mano. En el menú, el modo Amigos lo resume: *«Un solo dispositivo: os pasáis el móvil. La bomba arranca cuando el siguiente pulsa ¡Listo!»*.
+Así nadie pierde segundos valiosos mientras el teléfono viaja de mano en mano. En el menú, el modo Versus lo resume: *«Un solo dispositivo, sin bots: os pasáis el móvil y la bomba arranca cuando el siguiente pulsa ¡Listo!»*.
 
 ### Reglas (las mismas ideas que el original)
 
@@ -47,19 +46,18 @@ Así nadie pierde segundos valiosos mientras el teléfono viaja de mano en mano.
 - La mecha empieza en **11 s** y se acorta **0,5 s cada 4 aciertos**. Suelo: 6 s; a partir de 100 aciertos, 5 s; a partir de 300, 4 s.
 - Si la bomba explota, el que la tiene **pierde una vida** (empieza con 3). Sin vidas queda eliminado; gana el último en pie.
 - La dificultad sube con los aciertos: al principio salen pistas muy comunes; más adelante aparecen pistas de 3 y 4 letras menos frecuentes. Una pista nunca se repite en las últimas 16 y siempre deja al menos 3 palabras sin usar.
-- Las CPUs responden pasado un porcentaje del tiempo del turno y, según la dificultad, a veces se quedan en blanco y explotan.
 
 ### Detalles que quizá te interesen
 
 - **Sin sonido**: el juego no reproduce ningún audio (ni música, ni efectos, ni voces). No hay botón de silencio porque no hay nada que silenciar.
 - **Vibración**: solo en móviles compatibles (Android), al fallar o al explotar. No afecta al audio del teléfono.
 - **Récord**: solo en modo Solo; se guarda en `localStorage` (si el navegador no lo permite, simplemente no se guarda).
-- **Teclado**: `Enter` o el botón **Enviar** para probar la palabra. En modo Amigos el teclado se cierra durante el relevo y se vuelve a abrir al pulsar **¡Listo!**; en Vs. CPU el campo es `readonly` durante el turno de la CPU para que el teclado no se cierre entre turnos.
+- **Teclado**: `Enter` o el botón **Enviar** para probar la palabra. En modo Versus el teclado se cierra durante el relevo y se vuelve a abrir al pulsar **¡Listo!**.
 - **Nombres**: se escapan al pintarlos (puedes poner `Eva <3` sin romper nada). Si dejas un nombre vacío se usa «Jugador N».
 
 ### Lo que NO trae (respecto a wordbomb.io)
 
-Es una versión deliberadamente sencilla y local: no hay multijugador online, ni cuentas, ni chat, ni rangos, ni cosméticos, ni los demás modos de juego (Chain Word, Letter Link, Trivia, etc.), ni los 34 idiomas (solo español), ni el "Heart Gain Alphabet". Tampoco se ha usado ningún recurso, código, sonido ni diccionario de wordbomb.io.
+Es una versión deliberadamente sencilla y local: no hay multijugador online, ni bots/CPUs, ni cuentas, ni chat, ni rangos, ni cosméticos, ni los demás modos de juego (Chain Word, Letter Link, Trivia, etc.), ni los 34 idiomas (solo español), ni el "Heart Gain Alphabet". Tampoco se ha usado ningún recurso, código, sonido ni diccionario de wordbomb.io.
 
 ## 📁 Estructura
 
@@ -67,7 +65,7 @@ Es una versión deliberadamente sencilla y local: no hay multijugador online, ni
 word-bomb/
 ├── index.html                  Estructura de las pantallas (menú, juego, fin, relevo)
 ├── estilos.css                 Todo el diseño responsive y las animaciones
-├── juego.js                    Lógica: turnos, bomba, pistas, CPU, relevo, récord
+├── juego.js                    Lógica: turnos, bomba, pistas, relevo, récord
 ├── palabras.js                 Diccionario + tablas de pistas (generado, ~2,7 MB)
 ├── README.md
 └── herramientas/
@@ -110,13 +108,13 @@ Sí, funciona tal cual: es una web 100 % estática, sin build, y todos los enlac
 
 1. Crea un repositorio **público** en GitHub (por ejemplo `mini-juegos`).
 2. Sube el **contenido** de la carpeta `mini-juegos` a la **raíz** del repositorio:
-   `index.html`, `.nojekyll`, `README.md` y la carpeta `word-bomb/`. El `index.html` debe quedar en la raíz del repo (no dentro de otra carpeta).
+   `index.html`, `.nojekyll`, `README.md`, `word-bomb/` e `impostor/`. El `index.html` debe quedar en la raíz del repo (no dentro de otra carpeta).
    - Con Git:
      ```bash
      cd mini-juegos
      git init
      git add .
-     git commit -m "Bomba de Palabras: mini-juego web"
+     git commit -m "Mini-juegos: Bomba de Palabras y El Impostor"
      git branch -M main
      git remote add origin https://github.com/TU-USUARIO/mini-juegos.git
      git push -u origin main
@@ -129,8 +127,9 @@ Sí, funciona tal cual: es una web 100 % estática, sin build, y todos los enlac
 3. En el repositorio: **Settings → Pages → Build and deployment → Source: Deploy from a branch**; elige rama `main` y carpeta `/ (root)`; pulsa **Save**.
 4. En 1–2 minutos estarán disponibles:
    - Portada: `https://TU-USUARIO.github.io/mini-juegos/`
-   - Juego: `https://TU-USUARIO.github.io/mini-juegos/word-bomb/`
-5. Comparte el enlace del juego. En el móvil solo hay que abrirlo en el navegador y elegir **Amigos** para jugar pasando el celular.
+   - Bomba de Palabras: `https://TU-USUARIO.github.io/mini-juegos/word-bomb/`
+   - El Impostor: `https://TU-USUARIO.github.io/mini-juegos/impostor/`
+5. Comparte el enlace del juego. En el móvil solo hay que abrirlo en el navegador y elegir **Versus** para jugar pasando el celular.
 
 Notas:
 
@@ -146,8 +145,8 @@ Probado en Chrome (escritorio y móvil emulado) y pensado para navegadores moder
 - Safari (iOS, iPadOS y macOS)
 - Firefox (Android y escritorio)
 
-Usa JavaScript ES5 en la lógica del juego, `String.prototype.normalize` con alternativa manual, CSS con variables y grid, y tamaños de letra de 16 px en los campos para evitar el zoom automático de iOS. No usa WebAudio ni etiquetas de audio. Si un navegador es muy antiguo (por ejemplo, Internet Explorer 11), el juego no está soportado.
+Usa JavaScript ES5 en la lógica del juego, `String.prototype.normalize` con alternativa manual, CSS con variables y grid (más `backdrop-filter` para el cristal, con fondos legibles si el navegador no lo soporta), y tamaños de letra de 16 px en los campos para evitar el zoom automático de iOS. No usa WebAudio ni etiquetas de audio. Si un navegador es muy antiguo (por ejemplo, Internet Explorer 11), el juego no está soportado.
 
 ## ⚖️ Aviso
 
-Proyecto personal, educativo y sin ánimo de lucro. **Word Bomb** es el nombre del juego original de sus autores; este proyecto no está afiliado ni patrocinado por ellos y no reutiliza su código, arte, sonidos ni diccionario.
+Proyecto personal, educativo y sin ánimo de lucro. **Word Bomb** es el nombre del juego original de sus autores; este proyecto no está afiliado ni patrocinado por ellos y no reutiliza su código, arte, sonidos ni diccionario. El estilo visual se inspira en el proyecto [quest-app](https://jhonvegamas.github.io/quest-app/) de jhonvega.

@@ -3,166 +3,188 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#a5f3fc">
   <meta name="description" content="Mini-juegos: juegos caseros que funcionan en cualquier móvil u ordenador, sin instalar nada, sin sonido y sin conexión.">
   <title>Mini-juegos 🎮</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%AE%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    /* Sistema de diseño inspirado en Duolingo: blanco, verde #58CC02,
-       azul #1CB0F6, serif en títulos, botones con sombra dura y bloques de color. */
+    /* Sistema "glass" pastel inspirado en quest-app
+       (https://jhonvegamas.github.io/quest-app/): fondo degradado,
+       círculos difuminados, tarjetas de cristal, Poppins y acentos cian. */
     :root {
-      --canvas: #ffffff;
-      --tinta: #4b4b4b;
-      --cuerpo: #6b6b6b;
-      --tenue: #8c8c8c;
-      --linea: #e5e5e5;
-      --gris-fondo: #f7f7f7;
-      --verde: #58cc02;
-      --verde-borde: #46a302;
-      --verde-oscuro: #2e7d00;
-      --verde-claro: #d7ffb8;
-      --verde-claro-borde: #a5dc6b;
-      --azul: #1cb0f6;
-      --azul-claro: #ddf4ff;
-      --azul-claro-borde: #b8e6ff;
-      --display: "feather", Georgia, "Times New Roman", serif;
-      --sans: "duolingo-sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --tinta: #1e293b;
+      --tinta-2: #334155;
+      --cuerpo: #475569;
+      --tenue: #64748b;
+      --cian-600: #0891b2;
+      --cian-700: #0e7490;
+      --cristal: rgba(255, 255, 255, 0.28);
+      --cristal-suave: rgba(255, 255, 255, 0.2);
+      --borde-cristal: rgba(255, 255, 255, 0.5);
+      --sombra-cristal: 0 10px 40px rgba(0, 0, 0, 0.12);
+      --fuente: "Poppins", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html { -webkit-text-size-adjust: 100%; }
     body {
       margin: 0;
       min-height: 100vh;
-      background: var(--canvas);
+      background: linear-gradient(to bottom right, #a5f3fc, #e0f2fe, #c7d2fe);
       color: var(--tinta);
-      font-family: var(--sans);
-      font-size: 17px;
-      line-height: 1.41;
+      font-family: var(--fuente);
+      font-size: 16px;
+      line-height: 1.5;
+      overflow-x: hidden;
     }
+    .fondo-deco {
+      position: fixed;
+      top: 0; right: 0; bottom: 0; left: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .blob {
+      position: absolute;
+      display: block;
+      border-radius: 50%;
+      filter: blur(64px);
+      animation: flotarBlob 6s ease-in-out infinite;
+    }
+    .blob-1 { top: -110px; left: -100px; width: 360px; height: 360px; background: rgba(249, 168, 212, 0.48); }
+    .blob-2 { right: -140px; bottom: -150px; width: 460px; height: 460px; background: rgba(103, 232, 249, 0.5); animation-delay: 2s; }
+    .blob-3 { top: 50%; left: 50%; width: 270px; height: 270px; margin: -135px 0 0 -135px; background: rgba(253, 224, 71, 0.5); animation-delay: 1s; }
+
     .pagina {
+      position: relative;
+      z-index: 1;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
+      align-items: center;
+      padding: 40px 15px 28px;
+      padding-bottom: calc(28px + env(safe-area-inset-bottom));
     }
     .contenido {
-      flex: 1;
       width: 100%;
-      max-width: 620px;
+      max-width: 780px;
       margin: 0 auto;
-      padding: 36px 15px 48px;
     }
     .cabecera {
       text-align: center;
-      margin-bottom: 28px;
     }
-    .logo {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 92px;
-      height: 92px;
-      margin-bottom: 14px;
-      border-radius: 50%;
-      background: var(--verde-claro);
-      border: 2px solid var(--verde-claro-borde);
-      box-shadow: 0 5px 0 var(--verde-claro-borde);
-      font-size: 44px;
-      line-height: 1;
-      animation: flotar 2.8s ease-in-out infinite;
-    }
-    .eyebrow {
-      display: block;
-      margin-bottom: 4px;
-      color: var(--verde-oscuro);
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 1.4px;
-      line-height: 1.3;
+    .kicker {
+      margin: 0 0 10px;
+      color: var(--tenue);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.3em;
       text-transform: uppercase;
     }
     h1 {
-      margin: 0 0 10px;
+      margin: 0 0 14px;
       color: var(--tinta);
-      font-family: var(--display);
-      font-size: 40px;
-      font-weight: 700;
+      font-size: 38px;
+      font-weight: 800;
       letter-spacing: -0.02em;
-      line-height: 1.05;
+      line-height: 1.12;
     }
+    .resalte { color: var(--cian-600); }
     .entradilla {
       margin: 0 auto;
-      max-width: 38ch;
-      color: var(--cuerpo);
-      font-size: 17px;
-      line-height: 1.45;
+      max-width: 36ch;
+      color: var(--tenue);
+      font-size: 16px;
+      line-height: 1.55;
+    }
+
+    .rejilla {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-top: 30px;
     }
     .tarjeta {
-      display: block;
-      padding: 20px 18px 22px;
-      border: 2px solid var(--linea);
-      border-radius: 24px;
-      background: var(--canvas);
-      box-shadow: 0 6px 0 #e9e9e9;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding: 24px 22px 22px;
+      border: 1px solid var(--borde-cristal);
+      border-radius: 32px;
+      background: var(--cristal);
+      box-shadow: var(--sombra-cristal);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
       color: inherit;
       text-decoration: none;
-      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+      overflow: hidden;
+      transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .tarjeta::before {
+      content: "";
+      position: absolute;
+      top: 0; right: 0; bottom: 0; left: 0;
+      background: linear-gradient(120deg, rgba(255, 255, 255, 0.3), transparent);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
     }
     .tarjeta:hover {
-      transform: translateY(-2px);
-      border-color: var(--verde-claro-borde);
-      box-shadow: 0 8px 0 #e9e9e9;
+      transform: translateY(-4px) scale(1.01);
+      background: rgba(255, 255, 255, 0.36);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.16);
     }
+    .tarjeta:hover::before { opacity: 1; }
+    .tarjeta:active { transform: scale(0.985); }
     .tarjeta:focus-visible {
-      outline: 2px solid #1e1e1e;
+      outline: 2px solid var(--cian-700);
       outline-offset: 3px;
-    }
-    .tarjeta:active {
-      transform: translateY(1px);
-      box-shadow: 0 4px 0 #e9e9e9;
     }
     .tarjeta-cabecera {
       display: flex;
       align-items: center;
       gap: 14px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
     .tarjeta-icono {
       flex: 0 0 auto;
       display: flex;
       align-items: center;
       justify-content: center;
-      width: 76px;
-      height: 76px;
+      width: 74px;
+      height: 74px;
+      border: 1px solid rgba(255, 255, 255, 0.65);
       border-radius: 50%;
-      background: var(--azul-claro);
-      border: 2px solid var(--azul-claro-borde);
-      box-shadow: 0 4px 0 var(--azul-claro-borde);
+      background: rgba(255, 255, 255, 0.42);
+      box-shadow: 0 12px 26px -12px rgba(15, 23, 42, 0.28);
       font-size: 38px;
       line-height: 1;
+      animation: flotar 6s ease-in-out infinite;
     }
+    .tarjeta:nth-child(2) .tarjeta-icono { animation-delay: 1.2s; }
     .tarjeta h2 {
       margin: 0 0 2px;
       color: var(--tinta);
-      font-family: var(--display);
-      font-size: 30px;
+      font-size: 24px;
       font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.08;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
     }
     .tarjeta-sub {
       margin: 0;
-      color: var(--verde-oscuro);
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 1px;
-      line-height: 1.3;
-      text-transform: uppercase;
+      color: var(--cian-700);
+      font-size: 13.5px;
+      font-weight: 500;
+      line-height: 1.4;
     }
-    .tarjeta > p {
-      margin: 0 0 14px;
+    .tarjeta-desc {
+      flex: 1;
+      margin: 0 0 16px;
       color: var(--cuerpo);
-      font-size: 17px;
-      line-height: 1.5;
+      font-size: 15.5px;
+      line-height: 1.55;
     }
     .etiquetas {
       display: flex;
@@ -174,60 +196,71 @@
     }
     .etiquetas li {
       padding: 6px 12px;
-      border: 2px solid #efefef;
+      border: 1px solid rgba(255, 255, 255, 0.55);
       border-radius: 999px;
-      background: var(--gris-fondo);
-      color: #5f5f5f;
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.6px;
-      line-height: 1.3;
-      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.38);
+      color: var(--cuerpo);
+      font-size: 12.5px;
+      font-weight: 500;
+      line-height: 1.4;
     }
     .boton {
       display: flex;
       align-items: center;
       justify-content: center;
-      min-height: 56px;
-      border-radius: 12px;
-      background: var(--verde);
-      box-shadow: 0 5px 0 var(--verde-borde);
-      color: #ffffff;
+      min-height: 54px;
+      padding: 12px 20px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.94);
+      box-shadow: 0 16px 28px -12px rgba(15, 23, 42, 0.3);
+      color: var(--tinta);
       font-size: 17px;
-      font-weight: 800;
-      letter-spacing: 0.8px;
-      line-height: 1.15;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      line-height: 1.2;
       text-transform: uppercase;
-      transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.14s ease;
+      transition: transform 0.25s ease, background-color 0.25s ease;
     }
-    .tarjeta:hover .boton { filter: brightness(1.04); }
-    .tarjeta:active .boton {
-      transform: translateY(4px);
-      box-shadow: 0 1px 0 var(--verde-borde);
-    }
+    .tarjeta:hover .boton { transform: scale(1.03); background: #ffffff; }
+    .tarjeta:active .boton { transform: scale(0.97); }
+
     .pie {
       width: 100%;
-      padding: 26px 15px;
-      padding-bottom: calc(26px + env(safe-area-inset-bottom));
-      background: var(--verde);
-      color: #1f3a00;
+      margin: 34px auto 0;
       text-align: center;
-      font-size: 15px;
-      font-weight: 700;
-      line-height: 1.4;
+      color: var(--tenue);
+      font-size: 12.5px;
+      line-height: 1.5;
     }
-    .pie p { margin: 0 auto; max-width: 60ch; }
+    .pie span {
+      display: inline-block;
+      padding: 7px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    @keyframes flotarBlob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-14px); }
+    }
     @keyframes flotar {
-      0%, 100% { transform: translateY(0) rotate(-4deg); }
-      50% { transform: translateY(-5px) rotate(4deg); }
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
     }
     @media (min-width: 700px) {
-      .contenido { max-width: 720px; padding-top: 56px; padding-bottom: 64px; }
-      h1 { font-size: 56px; }
-      .cabecera { margin-bottom: 36px; }
-      .tarjeta { padding: 26px 26px 28px; }
-      .tarjeta h2 { font-size: 34px; }
-      .tarjeta-icono { width: 88px; height: 88px; font-size: 44px; }
+      .pagina { padding-top: 56px; }
+      h1 { font-size: 52px; }
+      .entradilla { font-size: 17px; max-width: 40ch; }
+      .rejilla { grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 38px; }
+      .tarjeta { padding: 28px 26px 26px; }
+      .tarjeta h2 { font-size: 26px; }
+    }
+    @media (max-width: 350px) {
+      h1 { font-size: 32px; }
+      .tarjeta { padding: 20px 16px 18px; }
+      .tarjeta-icono { width: 60px; height: 60px; font-size: 30px; }
+      .tarjeta h2 { font-size: 21px; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -239,36 +272,60 @@
   </style>
 </head>
 <body>
+  <div class="fondo-deco" aria-hidden="true">
+    <span class="blob blob-1"></span>
+    <span class="blob blob-2"></span>
+    <span class="blob blob-3"></span>
+  </div>
+
   <div class="pagina">
     <main class="contenido">
       <header class="cabecera">
-        <div class="logo" aria-hidden="true">🎮</div>
-        <span class="eyebrow">Juegos caseros</span>
-        <h1>Mini-juegos</h1>
+        <p class="kicker">Juegos caseros</p>
+        <h1><span aria-hidden="true">🎮</span> Mini-<span class="resalte">juegos</span></h1>
         <p class="entradilla">Juegos que funcionan en cualquier móvil u ordenador, sin instalar nada, sin sonido y sin conexión.</p>
       </header>
 
-      <a class="tarjeta" href="word-bomb/index.html">
-        <div class="tarjeta-cabecera">
-          <div class="tarjeta-icono" aria-hidden="true">💣</div>
-          <div>
-            <h2>Bomba de Palabras</h2>
-            <p class="tarjeta-sub">Palabras contrarreloj</p>
+      <section class="rejilla" aria-label="Juegos disponibles">
+        <a class="tarjeta" href="word-bomb/index.html">
+          <div class="tarjeta-cabecera">
+            <div class="tarjeta-icono" aria-hidden="true">💣</div>
+            <div>
+              <h2>Bomba de Palabras</h2>
+              <p class="tarjeta-sub">Palabras contrarreloj</p>
+            </div>
           </div>
-        </div>
-        <p>Escribe una palabra que contenga las letras antes de que estalle la bomba. La mecha se acorta cada 4 aciertos.</p>
-        <ul class="etiquetas">
-          <li>Palabras</li>
-          <li>Solo · CPU · Amigos</li>
-          <li>Pasar el celular</li>
-        </ul>
-        <span class="boton">Jugar</span>
-      </a>
-    </main>
+          <p class="tarjeta-desc">Escribe una palabra que contenga las letras antes de que estalle la bomba. La mecha se acorta cada 4 aciertos.</p>
+          <ul class="etiquetas">
+            <li>Solo · Versus</li>
+            <li>Pasar el celular</li>
+            <li>Sin bots</li>
+          </ul>
+          <span class="boton">Jugar</span>
+        </a>
 
-    <footer class="pie">
-      <p>Hecho para jugar sin conexión · clon casero e independiente de Word Bomb</p>
-    </footer>
+        <a class="tarjeta" href="impostor/index.html">
+          <div class="tarjeta-cabecera">
+            <div class="tarjeta-icono" aria-hidden="true">🕵️</div>
+            <div>
+              <h2>El Impostor</h2>
+              <p class="tarjeta-sub">Deducción en grupo</p>
+            </div>
+          </div>
+          <p class="tarjeta-desc">Todos conocen la palabra secreta menos uno. Pasad el celular, dad pistas, debatid y descubrid al impostor.</p>
+          <ul class="etiquetas">
+            <li>3–8 jugadores</li>
+            <li>Pasar el celular</li>
+            <li>Sin bots</li>
+          </ul>
+          <span class="boton">Jugar</span>
+        </a>
+      </section>
+
+      <footer class="pie">
+        <span>Hecho para jugar sin conexión · sin sonido · sin bots</span>
+      </footer>
+    </main>
   </div>
 </body>
 </html>

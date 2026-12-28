@@ -3,22 +3,29 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#140d2b">
+  <meta name="theme-color" content="#a5f3fc">
   <meta name="description" content="Bomba de Palabras: mini-juego de palabras contrarreloj. Escribe una palabra que contenga las letras antes de que explote la bomba. Funciona sin conexión en el móvil y en el ordenador.">
   <title>Bomba de Palabras 💣 · mini-juego de palabras</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%A3%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
+
+  <div class="fondo-deco" aria-hidden="true">
+    <span class="blob blob-1"></span>
+    <span class="blob blob-2"></span>
+    <span class="blob blob-3"></span>
+  </div>
 
   <div id="app" class="app">
 
     <!-- ================= MENÚ ================= -->
     <section id="pantalla-menu" class="pantalla menu">
       <header class="menu-cabecera">
-        <div class="logo" aria-hidden="true">💣</div>
-        <span class="eyebrow">Mini-juego de palabras</span>
-        <h1 class="titulo">Bomba de Palabras</h1>
+        <h1 class="titulo"><span class="emoji" aria-hidden="true">💣</span> Bomba de <span class="resalte">Palabras</span></h1>
         <p class="subtitulo">Palabras contrarreloj: ¡que no te pille la explosión!</p>
       </header>
 
@@ -27,13 +34,9 @@
           <span class="icono" aria-hidden="true">🎯</span>
           <span>Solo</span>
         </button>
-        <button type="button" class="modo-btn" data-modo="cpu">
-          <span class="icono" aria-hidden="true">🤖</span>
-          <span>Vs. CPU</span>
-        </button>
         <button type="button" class="modo-btn" data-modo="local">
           <span class="icono" aria-hidden="true">👥</span>
-          <span>Amigos</span>
+          <span>Versus</span>
         </button>
       </div>
 
@@ -48,28 +51,7 @@
         </div>
       </div>
 
-      <!-- Panel: Vs. CPU -->
-      <div id="panel-cpu" class="panel oculto">
-        <div class="opcion">
-          <span class="opcion-etiqueta">Rivales</span>
-          <div id="grupo-rivales" class="segmentado" role="group" aria-label="Número de rivales">
-            <button type="button" class="seg-btn activo" data-valor="1">1</button>
-            <button type="button" class="seg-btn" data-valor="2">2</button>
-            <button type="button" class="seg-btn" data-valor="3">3</button>
-          </div>
-        </div>
-        <div class="opcion">
-          <span class="opcion-etiqueta">Dificultad</span>
-          <div id="grupo-dificultad" class="segmentado" role="group" aria-label="Dificultad de la CPU">
-            <button type="button" class="seg-btn" data-valor="facil">Fácil</button>
-            <button type="button" class="seg-btn activo" data-valor="normal">Normal</button>
-            <button type="button" class="seg-btn" data-valor="dificil">Difícil</button>
-          </div>
-        </div>
-        <p class="panel-pista centro">Tú y hasta 3 CPUs os pasáis la bomba. Gana el último en pie.</p>
-      </div>
-
-      <!-- Panel: Amigos -->
+      <!-- Panel: Versus (2–6 jugadores en un solo dispositivo) -->
       <div id="panel-local" class="panel oculto">
         <div class="opcion">
           <span class="opcion-etiqueta">Jugadores</span>
@@ -89,7 +71,7 @@
           <label class="campo-nombre oculto" id="campo-nombre-5"><span>J5</span><input id="nombre-5" type="text" maxlength="12" placeholder="Jugador 5" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false"></label>
           <label class="campo-nombre oculto" id="campo-nombre-6"><span>J6</span><input id="nombre-6" type="text" maxlength="12" placeholder="Jugador 6" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false"></label>
         </div>
-        <p class="panel-pista centro">Un solo dispositivo: os pasáis el móvil. La bomba arranca cuando el siguiente pulsa «¡Listo!».</p>
+        <p class="panel-pista centro">Un solo dispositivo, sin bots: os pasáis el móvil y la bomba arranca cuando el siguiente pulsa «¡Listo!».</p>
       </div>
 
       <button type="button" id="btn-jugar" class="btn btn--primario">¡Jugar!</button>
@@ -98,7 +80,7 @@
         <summary>Cómo se juega</summary>
         <ul>
           <li>La bomba va pasando de turno en turno. Cuando te toque, verás unas letras: escribe una palabra que las contenga.</li>
-          <li>En <b>Amigos</b>, la bomba no corre mientras os pasáis el móvil: el turno empieza cuando el siguiente pulsa <b>¡Listo!</b>.</li>
+          <li>En <b>Versus</b> (2–6 jugadores), la bomba no corre mientras os pasáis el móvil: el turno empieza cuando el siguiente pulsa <b>¡Listo!</b>.</li>
           <li>Las tildes no importan y la <b>Ñ</b> vale como <b>N</b>. Cada palabra solo se puede usar una vez por partida.</li>
           <li>Pulsa <b>Enter</b> o <b>Enviar</b> antes de que la mecha llegue a cero. Si explota, pierdes una vida; sin vidas, quedas fuera.</li>
           <li>La mecha empieza en 11 s y se acorta medio segundo cada 4 aciertos (mínimo 6 s; más adelante, 5 y 4 s).</li>

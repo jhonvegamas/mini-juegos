@@ -28,12 +28,6 @@
     { hasta: 9999999, c2: 10,  t2: 180, c3: 3,  t3: 45,  c4: 5, t4: 80,  p4: 0.15 }
   ];
 
-  var CPU_NIVELES = {
-    facil:   { etiqueta: "Fácil",   min: 0.72, max: 0.90, fallo: 0.16 },
-    normal:  { etiqueta: "Normal",  min: 0.50, max: 0.68, fallo: 0.06 },
-    dificil: { etiqueta: "Difícil", min: 0.28, max: 0.42, fallo: 0.0 }
-  };
-
   var MAPA_ACENTOS = {
     "á": "a", "à": "a", "ä": "a", "â": "a", "ã": "a",
     "é": "e", "è": "e", "ë": "e", "ê": "e",
@@ -165,8 +159,8 @@
   function cachearUI() {
     var ids = [
       "app", "pantalla-menu", "pantalla-juego", "pantalla-fin",
-      "selector-modo", "panel-solo", "panel-cpu", "panel-local", "record-solo",
-      "grupo-rivales", "grupo-dificultad", "grupo-jugadores",
+      "selector-modo", "panel-solo", "panel-local", "record-solo",
+      "grupo-jugadores",
       "btn-jugar", "btn-salir", "juego-modo",
       "jugadores", "bomba", "barra-tiempo", "barra-relleno", "tiempo-num",
       "fichas", "aviso", "form-palabra", "input-palabra", "btn-enviar", "pie-juego",
@@ -191,12 +185,12 @@
   // Estado general
   // ------------------------------------------------------------
   var pantallaActual = "menu";
-  var config = { modo: "solo", rivales: 1, dificultad: "normal", jugadores: 2 };
+  var config = { modo: "solo", jugadores: 2 };
   var record = leerNumero(CLAVE_RECORD, 0);
   var ultimaPartida = null;
   var estado = null;
 
-  var timers = [];          // timeouts de la ronda (CPU, transición tras explosión)
+  var timers = [];          // timeouts de la ronda (transición tras explosión)
   var toastTimer = null;
   var explosionTimer = null;
   var errorTimer = null;
@@ -384,7 +378,6 @@
       var datos = partida.jugadores[i];
       jugadores.push({
         nombre: datos.nombre,
-        cpu: !!datos.cpu,
         vidas: VIDAS_INICIALES,
         aciertos: 0
       });
@@ -393,7 +386,6 @@
     ultimaPartida = partida;
     estado = {
       modo: partida.modo,
-      dificultad: partida.dificultad || "normal",
       jugadores: jugadores,
       turno: partida.modo === "local" ? Math.floor(Math.random() * jugadores.length) : 0,
       vuelta: 0,
@@ -414,9 +406,7 @@
     ui.bomba.className = "bomba";
     ui.barraTiempo.className = "barra-tiempo verde";
 
-    if (estado.modo === "solo") ui.juegoModo.textContent = "Solo";
-    else if (estado.modo === "cpu") ui.juegoModo.textContent = "Vs. CPU";
-    else ui.juegoModo.textContent = "Amigos";
+    ui.juegoModo.textContent = estado.modo === "solo" ? "Solo" : "Versus";
 
     mostrarPantalla("juego");
     if (estado.modo === "local") pedirRelevo();
@@ -424,7 +414,7 @@
   }
 
   // ------------------------------------------------------------
-  // Relevo del celular (modo Amigos): el turno no arranca hasta
+  // Relevo del celular (modo Versus): el turno no arranca hasta
   // que el siguiente jugador pulsa "¡Listo!".
   // ------------------------------------------------------------
   function ocultarRelevo() {
@@ -477,8 +467,6 @@
     ocultarRelevo();
     estado.esperandoRelevo = false;
     estado.rondaId++;
-    var idRonda = estado.rondaId;
-    var jugador = jugadorActual();
 
     estado.prompt = elegirPrompt();
     estado.duracion = segundosDeTurno(estado.vuelta) * 1000;
@@ -493,21 +481,11 @@
     ponerAviso("", "");
     actualizarPie();
 
-    if (jugador.cpu) {
-      // readOnly (y no disabled) para que el teclado del móvil no se cierre entre turnos
-      ui.inputPalabra.disabled = false;
-      ui.inputPalabra.readOnly = true;
-      ui.inputPalabra.placeholder = "Turno de la CPU…";
-      ui.btnEnviar.disabled = true;
-      ponerAviso("🤖 " + jugador.nombre + " está pensando…", "info");
-      programarTurnoCPU(jugador, idRonda);
-    } else {
-      ui.inputPalabra.disabled = false;
-      ui.inputPalabra.readOnly = false;
-      ui.inputPalabra.placeholder = "Escribe una palabra…";
-      ui.btnEnviar.disabled = false;
-      enfocarEntrada();
-    }
+    ui.inputPalabra.disabled = false;
+    ui.inputPalabra.readOnly = false;
+    ui.inputPalabra.placeholder = "Escribe una palabra…";
+    ui.btnEnviar.disabled = false;
+    enfocarEntrada();
   }
 
   function enfocarEntrada() {
@@ -571,8 +549,6 @@
     if (estado.modo === "solo") {
       var mejor = Math.max(record, estado.aciertos);
       ui.pieJuego.textContent = "Palabras: " + estado.aciertos + " · Récord: " + mejor;
-    } else if (estado.modo === "cpu") {
-      ui.pieJuego.textContent = "Dificultad: " + CPU_NIVELES[estado.dificultad].etiqueta + " · Aciertos: " + estado.vuelta;
     } else {
       ui.pieJuego.textContent = estado.jugadores.length + " jugadores · Aciertos: " + estado.vuelta;
     }
@@ -675,7 +651,6 @@
     if (evento && evento.preventDefault) evento.preventDefault();
     if (!estado || !estado.corriendo) return;
     var jugador = jugadorActual();
-    if (jugador.cpu) return;
 
     var palabra = normalizar(ui.inputPalabra.value);
     if (!palabra) {
@@ -696,10 +671,10 @@
       fallo("«" + visible + "» no está en el diccionario.");
       return;
     }
-    aceptarPalabra(palabra, jugador, false);
+    aceptarPalabra(palabra, jugador);
   }
 
-  function aceptarPalabra(palabra, jugador, esCPU) {
+  function aceptarPalabra(palabra, jugador) {
     marcarUsada(palabra);
     estado.recientes.push(estado.prompt);
     if (estado.recientes.length > LIMITE_RECIENTES) estado.recientes.shift();
@@ -707,47 +682,11 @@
     estado.vuelta++;
     jugador.aciertos++;
 
-    mostrarToast((esCPU ? jugador.nombre + " jugó " : "¡Bien! ") + "«" + palabra.toUpperCase() + "»",
-      esCPU ? "info" : "ok");
+    mostrarToast("¡Bien! «" + palabra.toUpperCase() + "»", "ok");
 
     estado.turno = siguienteVivo(estado.turno);
     if (estado.modo === "local") pedirRelevo();
     else iniciarRonda();
-  }
-
-  // ------------------------------------------------------------
-  // CPU
-  // ------------------------------------------------------------
-  function programarTurnoCPU(jugador, idRonda) {
-    var nivel = CPU_NIVELES[estado.dificultad] || CPU_NIVELES.normal;
-    var retraso = estado.duracion * (nivel.min + Math.random() * (nivel.max - nivel.min));
-    programar(function () {
-      if (!estado || !estado.corriendo || estado.rondaId !== idRonda) return;
-      var actual = jugadorActual();
-      if (!actual.cpu) return;
-      // A veces la CPU se queda en blanco y le explota la bomba
-      if (Math.random() < nivel.fallo) return;
-      var palabra = buscarPalabraCPU(estado.prompt);
-      if (!palabra) return;
-      aceptarPalabra(palabra, actual, true);
-    }, retraso);
-  }
-
-  function buscarPalabraCPU(pista) {
-    var total = PALABRAS.length;
-    if (!total) return null;
-    var inicio = Math.floor(Math.random() * total);
-    // Primera pasada: palabras no muy largas (más creíbles); segunda: cualquiera
-    for (var pasada = 0; pasada < 2; pasada++) {
-      for (var k = 0; k < total; k++) {
-        var i = inicio + k;
-        if (i >= total) i -= total;
-        var palabra = PALABRAS[i];
-        if (pasada === 0 && palabra.length > 9) continue;
-        if (!estado.usadas[palabra] && palabra.indexOf(pista) !== -1) return palabra;
-      }
-    }
-    return null;
   }
 
   // ------------------------------------------------------------
@@ -833,22 +772,9 @@
         '<div class="fin-numero">' + palabras + "</div>" +
         '<div class="fin-numero-etiqueta">' + (palabras === 1 ? "palabra" : "palabras") + "</div>";
     } else {
-      var ganoHumano = !ganador.cpu;
-      if (estado.modo === "cpu") {
-        if (ganoHumano) {
-          ui.finIcono.textContent = "🏆";
-          ui.finTitulo.textContent = "¡Ganaste!";
-          ui.finSubtitulo.textContent = "Eres el último en pie. ¡Bien jugado!";
-        } else {
-          ui.finIcono.textContent = "🤖";
-          ui.finTitulo.textContent = "Gana " + ganador.nombre;
-          ui.finSubtitulo.textContent = "Esta vez te superó la máquina. ¡La próxima es tuya!";
-        }
-      } else {
-        ui.finIcono.textContent = "🏆";
-        ui.finTitulo.textContent = "¡Gana " + ganador.nombre + "!";
-        ui.finSubtitulo.textContent = "Último en pie. ¡Bien jugado!";
-      }
+      ui.finIcono.textContent = "🏆";
+      ui.finTitulo.textContent = "¡Gana " + ganador.nombre + "!";
+      ui.finSubtitulo.textContent = "Último en pie. ¡Bien jugado!";
 
       // Clasificación: primero quien gana y después el resto
       var orden = [];
@@ -894,7 +820,6 @@
       boton.className = "modo-btn" + (boton.getAttribute("data-modo") === modo ? " activo" : "");
     }
     ui.panelSolo.className = "panel" + (modo === "solo" ? "" : " oculto");
-    ui.panelCpu.className = "panel" + (modo === "cpu" ? "" : " oculto");
     ui.panelLocal.className = "panel" + (modo === "local" ? "" : " oculto");
   }
 
@@ -921,22 +846,15 @@
     if (config.modo === "solo") {
       partida = {
         modo: "solo",
-        dificultad: "normal",
-        jugadores: [{ nombre: "Tú", cpu: false }]
+        jugadores: [{ nombre: "Tú" }]
       };
-    } else if (config.modo === "cpu") {
-      var lista = [{ nombre: "Tú", cpu: false }];
-      for (var i = 1; i <= config.rivales; i++) {
-        lista.push({ nombre: "CPU " + i, cpu: true });
-      }
-      partida = { modo: "cpu", dificultad: config.dificultad, jugadores: lista };
     } else {
       var humanos = [];
       for (var j = 1; j <= config.jugadores; j++) {
         var entrada = ui.entradasNombre[j - 1];
         var nombre = entrada ? entrada.value.replace(/^\s+|\s+$/g, "") : "";
         if (!nombre) nombre = "Jugador " + j;
-        humanos.push({ nombre: nombre.substr(0, MAX_NOMBRE), cpu: false });
+        humanos.push({ nombre: nombre.substr(0, MAX_NOMBRE) });
       }
       partida = { modo: "local", jugadores: humanos };
     }
@@ -987,12 +905,6 @@
       seleccionarModo(boton.getAttribute("data-modo"));
     });
 
-    enlazarGrupo(ui.grupoRivales, function (valor) {
-      config.rivales = parseInt(valor, 10) || 1;
-    });
-    enlazarGrupo(ui.grupoDificultad, function (valor) {
-      config.dificultad = valor;
-    });
     enlazarGrupo(ui.grupoJugadores, function (valor) {
       config.jugadores = parseInt(valor, 10) || 2;
       actualizarNombres();
@@ -1009,7 +921,6 @@
     // Tocar cualquier zona del juego (que no sea un botón) devuelve el foco al campo
     ui.pantallaJuego.addEventListener("click", function (evento) {
       if (!estado || !estado.corriendo) return;
-      if (jugadorActual().cpu) return;
       var objetivo = evento.target;
       if (objetivo === ui.inputPalabra || objetivo === ui.btnEnviar) return;
       if (objetivo && objetivo.tagName === "BUTTON") return;
